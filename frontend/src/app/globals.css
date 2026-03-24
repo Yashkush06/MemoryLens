@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-dark-900: #0a0a0f;
+  --color-dark-800: #12121a;
+  --color-dark-700: #1a1a2e;
+  --color-dark-600: #22223a;
+  --color-dark-500: #2a2a42;
+  --color-dark-400: #3a3a55;
+
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.06);
+  --color-glass-hover: rgba(255, 255, 255, 0.06);
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #8888aa;
+  --color-text-muted: #5a5a75;
+
+  --color-accent-indigo: #6366f1;
+  --color-accent-indigo-glow: rgba(99, 102, 241, 0.15);
+  --color-accent-emerald: #10b981;
+  --color-accent-emerald-glow: rgba(16, 185, 129, 0.15);
+  --color-accent-rose: #f43f5e;
+  --color-accent-rose-glow: rgba(244, 63, 94, 0.15);
+  --color-accent-amber: #f59e0b;
+  --color-accent-amber-glow: rgba(245, 158, 11, 0.15);
+}
+
+/* ─── Base ────────────────────────────────────────────────────── */
+
+html,
+body {
+  background: var(--color-dark-900);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Glassmorphism Utilities ────────────────────────────────── */
+
+.glass-card {
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-card:hover {
+  background: var(--color-glass-hover);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.glass-sidebar {
+  background: rgba(10, 10, 15, 0.85);
+  border-right: 1px solid var(--color-glass-border);
+  backdrop-filter: blur(24px);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark-400);
+  border-radius: 99px;
+}
+
+/* ─── Animations ─────────────────────────────────────────────── */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-dark-700) 25%, var(--color-dark-600) 50%, var(--color-dark-700) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ─── Gradient badges ────────────────────────────────────────── */
+
+.badge-indigo {
+  background: var(--color-accent-indigo-glow);
+  color: var(--color-accent-indigo);
+}
+
+.badge-emerald {
+  background: var(--color-accent-emerald-glow);
+  color: var(--color-accent-emerald);
+}
+
+.badge-rose {
+  background: var(--color-accent-rose-glow);
+  color: var(--color-accent-rose);
+}
+
+.badge-amber {
+  background: var(--color-accent-amber-glow);
+  color: var(--color-accent-amber);
+}
+
+/* ─── Auth page background ───────────────────────────────────── */
+
+.auth-gradient {
+  background: radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(244, 63, 94, 0.06), transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(16, 185, 129, 0.05), transparent 60%),
+    var(--color-dark-900);
+}

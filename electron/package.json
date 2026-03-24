@@ -1,0 +1,67 @@
+{
+  "name": "memorylens-desktop",
+  "version": "0.2.0",
+  "description": "MemoryLens Desktop — AI Memory for Meetings",
+  "main": "main.js",
+  "author": "MemoryLens",
+  "homepage": "https://memorylens.ai",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "sharp": "^0.34.5"
+  },
+  "build": {
+    "appId": "com.memorylens.app",
+    "productName": "MemoryLens",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png",
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/sharp/**/*",
+      "resources-bundle/memorylens-backend.exe"
+    ],
+    "files": [
+      "**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,test,tests,example,examples,coverage,.nyc_output}",
+      "!**/node_modules/.bin",
+      "!**/*.ts",
+      "!**/*.tsx",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "resources-bundle/frontend-out",
+        "to": "frontend-out",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources-bundle/memorylens-backend.exe",
+        "to": "memorylens-backend.exe"
+      },
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": [
+          "icon.png"
+        ]
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always"
+    }
+  }
+}

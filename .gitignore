@@ -1,0 +1,65 @@
+# ─── OS / Editor ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.pem
+
+# ─── Environment / Secrets ─────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+dist/
+build/
+*.spec
+*.log
+venv/
+.venv/
+env/
+
+# ─── Database & Runtime files ──────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+memorylens/memorylens.db
+memorylens/recordings/
+memorylens/models/
+
+# ─── Certificates & Keys ───────────────────────────────────────────────────
+*.cer
+*.pfx
+*.p12
+*.key
+
+# ─── Log files ─────────────────────────────────────────────────────────────
+*.log
+error_trace.txt
+users.txt
+
+# ─── Scratch / temp scripts ────────────────────────────────────────────────
+fix_user_id_temp.py
+seed_data.py
+seed_prod_db.py
+
+# ─── Electron ──────────────────────────────────────────────────────────────
+electron/node_modules/
+electron/dist/
+electron/*.log
+electron/*.txt
+electron/resources-bundle/
+
+# ─── Frontend (Next.js) ────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+
+# ─── Build outputs ─────────────────────────────────────────────────────────
+dist/
+build/
