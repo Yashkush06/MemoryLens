@@ -13,9 +13,19 @@ Record → Transcribe → Extract Tasks → Search — all on your own machine.
 [![Next.js](https://img.shields.io/badge/Next.js-15+-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-[**Features**](#-features) • [**Architecture**](#-architecture) • [**Getting Started**](#-getting-started) • [**API Docs**](#-api-docs) • [**Roadmap**](#-roadmap) • [**Contributing**](#-contributing)
+[**Download**](#-download) • [**Features**](#-features) • [**Architecture**](#-architecture) • [**Getting Started**](#-getting-started) • [**API Docs**](#-api-docs) • [**Roadmap**](#-roadmap) • [**Contributing**](#-contributing)
 
 </div>
+
+---
+
+## 📥 Download
+
+Get the latest installer for Windows from the **[Releases](https://github.com/Yashkush06/MemoryLens/releases)** page.
+
+1. Download `MemoryLens Setup 0.2.0.exe`.
+2. Run the installer and follow the instructions.
+3. (Optional) Install the [MemoryLens Browser Extension](https://github.com/Yashkush06/MemoryLens) for speaker identification.
 
 ---
 
